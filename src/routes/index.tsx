@@ -18,11 +18,11 @@ import {
 import { useState } from "react";
 import { z } from "zod";
 
-import porcaoAsset from "@/assets/porcao-comida-caseira.webp.asset.json";
-import pratoAsset from "@/assets/prato-caseiro.webp.asset.json";
-import quartoAsset from "@/assets/quarto-hotel.webp.asset.json";
-import logoAsset from "@/assets/recanto-do-bananal-logo.jpg.asset.json";
-import salaoAsset from "@/assets/salao-restaurante.webp.asset.json";
+const porcaoAsset = "/porcao-comida-caseira.webp";
+const pratoAsset = "/prato-caseiro.webp";
+const quartoAsset = "/quarto-hotel.webp";
+const logoAsset = "/recanto-do-bananal-logo.jpg";
+const salaoAsset = "/salao-restaurante.webp";
 
 const WHATSAPP_NUMBER = "5531991247460";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=-19.6431624,-42.9208226";
@@ -159,7 +159,7 @@ function Index() {
         <div className="mx-auto grid h-18 max-w-7xl grid-cols-[minmax(0,1fr)_auto] sm:flex sm:h-20 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8">
           <a href="#inicio" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
-              src={logoAsset.url}
+              src={logoAsset}
               alt="Logo Recanto do Bananal"
               className="h-11 w-11 shrink-0 sm:h-13 sm:w-13 rounded-xl border border-primary/30 object-cover shadow-sm"
             />
@@ -306,7 +306,7 @@ function Index() {
                 className="absolute -inset-2 rounded-[7rem_7rem_2rem_2rem] sm:-inset-4 sm:rounded-[11rem_11rem_2.5rem_2.5rem] border border-primary/35"
               />
               <img
-                src={pratoAsset.url}
+                src={pratoAsset}
                 alt="Prato caseiro com arroz, feijão, carne assada, couve e farofa"
                 fetchPriority="high"
                 className="aspect-[4/3] w-full rounded-[6rem_6rem_1.5rem_1.5rem] sm:aspect-auto sm:rounded-[10rem_10rem_2rem_2rem] object-cover shadow-2xl sm:h-[600px]"
@@ -360,7 +360,7 @@ function Index() {
           <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div className="relative">
               <img
-                src={salaoAsset.url}
+                src={salaoAsset}
                 alt="Salão acolhedor com mesas de madeira e luz natural"
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl"
@@ -528,7 +528,7 @@ function Index() {
             </div>
             <div className="relative">
               <img
-                src={porcaoAsset.url}
+                src={porcaoAsset}
                 alt="Porção de frango dourado com polenta frita, arroz, feijão e salada"
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[2rem] border border-secondary-foreground/10 object-cover shadow-2xl"
@@ -549,7 +549,7 @@ function Index() {
           <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div className="relative order-2 lg:order-1">
               <img
-                src={quartoAsset.url}
+                src={quartoAsset}
                 alt="Quarto de hotel aconchegante com cama branca e manta mostarda"
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl"
@@ -680,7 +680,7 @@ function Index() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src={logoAsset.url}
+                src={logoAsset}
                 alt="Logo Recanto do Bananal"
                 className="h-13 w-13 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16"
               />

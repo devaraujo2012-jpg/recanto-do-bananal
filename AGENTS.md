@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portable image hosting
+- Keep the site's logo and restaurant photos in `public/` and reference them with root-relative paths so Vercel deployments do not depend on Lovable's `/__l5e/assets-v1/` proxy; retain existing asset pointers for provenance without using them in the page.

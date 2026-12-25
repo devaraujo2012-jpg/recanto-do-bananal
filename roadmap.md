@@ -7,3 +7,4 @@
 
 - [x] Melhorar títulos, espaçamentos, imagens e cardápio no celular, preservando o computador.
 - [x] Aplicar o símbolo do WhatsApp e conferir o botão flutuante e a navegação em telas pequenas.
+- [x] Servir a logo e as fotos a partir de public e verificar o carregamento sem os caminhos exclusivos do Lovable.
