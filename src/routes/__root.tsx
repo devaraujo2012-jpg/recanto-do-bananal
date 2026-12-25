@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Recanto do Bananal | Restaurante, Lanchonete e Hotel" },
       {
         name: "description",
-        content: "Comida caseira, lanches e hospedagem na BR-381, em Antônio Dias, MG.",
+        content: "Comida caseira, porções e hospedagem na BR-381, em Antônio Dias, MG.",
       },
       { name: "author", content: "Recanto do Bananal" },
       { property: "og:title", content: "Recanto do Bananal" },
       {
         property: "og:description",
-        content: "Sabor de casa, lanches e descanso na BR-381, em Antônio Dias, MG.",
+        content: "Sabor de casa, porções e descanso na BR-381, em Antônio Dias, MG.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

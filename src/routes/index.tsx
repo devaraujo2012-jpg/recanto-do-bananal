@@ -10,7 +10,7 @@ import {
   MessageCircle,
   Navigation,
   Phone,
-  Sandwich,
+  CookingPot,
   ShoppingBag,
   Sparkles,
   UtensilsCrossed,
@@ -19,7 +19,7 @@ import {
 import { useState } from "react";
 import { z } from "zod";
 
-import lancheAsset from "@/assets/lanche-artesanal.webp.asset.json";
+import porcaoAsset from "@/assets/porcao-comida-caseira.webp.asset.json";
 import pratoAsset from "@/assets/prato-caseiro.webp.asset.json";
 import quartoAsset from "@/assets/quarto-hotel.webp.asset.json";
 import logoAsset from "@/assets/recanto-do-bananal-logo.jpg.asset.json";
@@ -39,7 +39,7 @@ const navItems = [
   { label: "Como chegar", href: "#visite" },
 ];
 
-const categories = ["Todos", "Pratos", "Lanches", "Bebidas"] as const;
+const categories = ["Todos", "Pratos", "Porções", "Bebidas"] as const;
 type MenuCategory = (typeof categories)[number];
 
 type MenuItem = {
@@ -71,23 +71,23 @@ const menuItems: MenuItem[] = [
     category: "Pratos",
   },
   {
-    name: "X-Bananal",
-    description: "Carne, queijo, alface, tomate e molho especial da casa.",
-    price: "R$ 24",
-    category: "Lanches",
-    tag: "Para matar a fome",
+    name: "Frango com polenta",
+    description: "Porção de frango dourado com polenta frita e salada.",
+    price: "R$ 28",
+    category: "Porções",
+    tag: "Para compartilhar",
   },
   {
-    name: "X-Frango Recanto",
-    description: "Frango, queijo, salada e maionese artesanal.",
-    price: "R$ 22",
-    category: "Lanches",
+    name: "Linguiça acebolada",
+    description: "Porção de linguiça acebolada com pão e vinagrete.",
+    price: "R$ 26",
+    category: "Porções",
   },
   {
     name: "Batata rústica",
     description: "Porção individual de batatas douradas com tempero da casa.",
     price: "R$ 18",
-    category: "Lanches",
+    category: "Porções",
   },
   {
     name: "Suco natural",
@@ -111,7 +111,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Comida caseira, lanches e hospedagem na BR-381, em Antônio Dias, MG. Peça pelo WhatsApp e faça sua parada no Recanto do Bananal.",
+          "Comida caseira, porções e hospedagem na BR-381, em Antônio Dias, MG. Peça pelo WhatsApp e faça sua parada no Recanto do Bananal.",
       },
       {
         property: "og:title",
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Sabor de casa, lanches e descanso na BR-381. Refeição no local e para viagem, em Antônio Dias, MG.",
+          "Sabor de casa, porções e descanso na BR-381. Refeição no local e para viagem, em Antônio Dias, MG.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -256,7 +256,7 @@ function Index() {
                 <span className="mt-2 block text-secondary">Descanso de verdade.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Comida caseira, lanches caprichados e hospedagem para transformar a sua parada na
+                Comida caseira, opções para viagem e hospedagem para transformar a sua parada na
                 estrada em um momento gostoso.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -335,7 +335,7 @@ function Index() {
               Comida caseira
             </span>
             <span className="inline-flex items-center gap-2">
-              <Sandwich className="h-4 w-4 text-primary" />
+              <CookingPot className="h-4 w-4 text-primary" />
               Lanches
             </span>
             <span className="inline-flex items-center gap-2">
@@ -489,16 +489,16 @@ function Index() {
                 A lanchonete
               </p>
               <h2 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
-                O lanche que dá vontade de parar.
+                Comida caseira que dá vontade de parar.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-secondary-foreground/75">
-                Para uma fome rápida ou uma pausa sem pressa, a lanchonete do Recanto tem opções
-                para deixar a viagem ainda mais gostosa.
+                Para uma fome rápida ou uma pausa sem pressa, a lanchonete do Recanto tem comida
+                caseira para deixar a viagem ainda mais gostosa.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/15 px-4 py-2 text-sm font-semibold">
-                  <Sandwich className="h-4 w-4 text-primary" />
-                  Lanches caprichados
+                  <CookingPot className="h-4 w-4 text-primary" />
+                  Comida caseira
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/15 px-4 py-2 text-sm font-semibold">
                   <ShoppingBag className="h-4 w-4 text-primary" />
@@ -506,19 +506,19 @@ function Index() {
                 </span>
               </div>
               <a
-                href={whatsappUrl("Olá! Gostaria de pedir um lanche para viagem.")}
+                href={whatsappUrl("Olá! Gostaria de pedir comida caseira para viagem.")}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90"
               >
-                Pedir um lanche
+                Pedir comida caseira
                 <ArrowRight className="h-5 w-5" />
               </a>
             </div>
             <div className="relative">
               <img
-                src={lancheAsset.url}
-                alt="Hambúrguer artesanal com queijo derretido e batatas douradas"
+                src={porcaoAsset.url}
+                alt="Porção de frango dourado com polenta frita, arroz, feijão e salada"
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[2rem] border border-secondary-foreground/10 object-cover shadow-2xl"
               />
@@ -527,7 +527,7 @@ function Index() {
                   Peça e leve
                 </p>
                 <p className="font-display text-lg font-bold text-secondary">
-                  Seu lanche, do seu jeito
+                  Sabor de casa, do seu jeito
                 </p>
               </div>
             </div>
