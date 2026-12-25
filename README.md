@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Recanto do Bananal
+
+Quero criar um site para o meu cliente, um restaurante (Recanto do Bananal — Restaurante, Lanchonete e Hotel), para vender para ele. Como poderíamos fazer um site atrativo? Use a logo anexada. O WhatsApp deles é esse: 031991247460. Onde faltarem informações (cardápio, preços, horários, endereço), use dados de exemplo que eu troco depois.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9bc960c6-33ef-4114-8d43-8c8b2b76c7de).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
