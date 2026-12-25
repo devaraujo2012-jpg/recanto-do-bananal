@@ -27,6 +27,8 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -58,6 +60,8 @@
 
 :root {
   --radius: 0.875rem;
+  --whatsapp: oklch(0.52 0.14 153);
+  --whatsapp-foreground: oklch(1 0 0);
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Fraunces", Georgia, serif;
   --background: oklch(0.975 0.018 90);

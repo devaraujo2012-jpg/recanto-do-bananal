@@ -7,7 +7,6 @@ import {
   Coffee,
   MapPin,
   Menu as MenuIcon,
-  MessageCircle,
   Navigation,
   Phone,
   CookingPot,
@@ -129,6 +128,14 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function WhatsAppIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.52 3.48A11.85 11.85 0 0 0 12.04 0C5.49 0 .16 5.33.16 11.88c0 2.09.55 4.13 1.59 5.93L.06 24l6.33-1.66a11.9 11.9 0 0 0 5.65 1.44h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.41-8.42ZM12.05 21.77a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25C2.14 6.43 6.58 2 12.05 2a9.84 9.84 0 0 1 7 2.9 9.85 9.85 0 0 1 2.89 7c0 5.46-4.44 9.87-9.89 9.87Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.91-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.03 1.02-1.03 2.49 0 1.47 1.06 2.89 1.21 3.09.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.88.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  );
+}
+
 function Index() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const search = Route.useSearch();
@@ -149,15 +156,15 @@ function Index() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-lg">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#inicio" className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto grid h-18 max-w-7xl grid-cols-[minmax(0,1fr)_auto] sm:flex sm:h-20 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8">
+          <a href="#inicio" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
               src={logoAsset.url}
               alt="Logo Recanto do Bananal"
-              className="h-13 w-13 shrink-0 rounded-xl border border-primary/30 object-cover shadow-sm"
+              className="h-11 w-11 shrink-0 sm:h-13 sm:w-13 rounded-xl border border-primary/30 object-cover shadow-sm"
             />
             <div className="min-w-0">
-              <p className="truncate font-display text-lg font-bold leading-tight text-secondary">
+              <p className="truncate font-display text-base sm:text-lg font-bold leading-tight text-secondary">
                 Recanto do Bananal
               </p>
               <p className="hidden text-[0.65rem] font-bold uppercase tracking-[0.16em] text-muted-foreground sm:block">
@@ -178,14 +185,14 @@ function Index() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={whatsappUrl("Olá! Gostaria de fazer um pedido no Recanto do Bananal.")}
               target="_blank"
               rel="noreferrer"
               className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-md transition hover:-translate-y-0.5 hover:bg-primary/90 sm:inline-flex"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4" />
               Pedir agora
             </a>
             <button
@@ -204,7 +211,7 @@ function Index() {
         {isMenuOpen ? (
           <nav
             id="menu-mobile"
-            className="border-t border-border bg-background px-5 py-5 lg:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background px-4 py-4 shadow-lg lg:hidden"
             aria-label="Navegação para celular"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-2">
@@ -224,7 +231,7 @@ function Index() {
                 rel="noreferrer"
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4" />
                 Pedir pelo WhatsApp
               </a>
             </div>
@@ -235,7 +242,7 @@ function Index() {
       <main>
         <section
           id="inicio"
-          className="relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-40"
+          className="relative overflow-hidden pb-14 pt-25 sm:pb-20 sm:pt-36 lg:pb-28 lg:pt-40"
         >
           <div
             aria-hidden="true"
@@ -245,28 +252,28 @@ function Index() {
             aria-hidden="true"
             className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-accent/60 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-14 sm:px-8 lg:grid-cols-[1.02fr_0.98fr]">
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-accent/45 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-accent/45 px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] sm:px-4 sm:text-xs sm:tracking-[0.16em] text-secondary">
                 <MapPin className="h-4 w-4" />
                 BR-381 • Antônio Dias, MG
               </div>
-              <h1 className="mt-6 max-w-2xl font-display text-5xl font-bold leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              <h1 className="mt-5 max-w-2xl font-display text-[2.4rem] sm:mt-6 font-bold leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                 Sabor de casa.
                 <span className="mt-2 block text-secondary">Descanso de verdade.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-xl text-base sm:mt-6 sm:text-lg leading-relaxed text-muted-foreground">
                 Comida caseira, opções para viagem e hospedagem para transformar a sua parada na
                 estrada em um momento gostoso.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <a
                   href={whatsappUrl("Olá! Gostaria de fazer um pedido no Recanto do Bananal.")}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:bg-primary/90"
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <WhatsAppIcon className="h-5 w-5" />
                   Pedir pelo WhatsApp
                 </a>
                 <a
@@ -277,7 +284,7 @@ function Index() {
                   <ArrowRight className="h-5 w-5" />
                 </a>
               </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-muted-foreground">
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs sm:mt-8 sm:gap-x-6 sm:gap-y-3 sm:text-sm font-medium text-muted-foreground">
                 <span className="inline-flex items-center gap-2">
                   <UtensilsCrossed className="h-4 w-4 text-secondary" />
                   Refeição no local
@@ -296,15 +303,15 @@ function Index() {
             <div className="relative mx-auto w-full max-w-lg animate-in fade-in slide-in-from-right-6 duration-700 lg:mx-0">
               <div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-[11rem_11rem_2.5rem_2.5rem] border border-primary/35"
+                className="absolute -inset-2 rounded-[7rem_7rem_2rem_2rem] sm:-inset-4 sm:rounded-[11rem_11rem_2.5rem_2.5rem] border border-primary/35"
               />
               <img
                 src={pratoAsset.url}
                 alt="Prato caseiro com arroz, feijão, carne assada, couve e farofa"
                 fetchPriority="high"
-                className="h-[520px] w-full rounded-[10rem_10rem_2rem_2rem] object-cover shadow-2xl sm:h-[600px]"
+                className="aspect-[4/3] w-full rounded-[6rem_6rem_1.5rem_1.5rem] sm:aspect-auto sm:rounded-[10rem_10rem_2rem_2rem] object-cover shadow-2xl sm:h-[600px]"
               />
-              <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-xl sm:left-8">
+              <div className="absolute -bottom-5 left-3 flex items-center gap-2 rounded-2xl border border-border bg-card p-3 shadow-xl sm:-bottom-6 sm:left-8 sm:gap-3 sm:p-4">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/20 text-secondary">
                   <Clock3 className="h-5 w-5" />
                 </div>
@@ -329,7 +336,7 @@ function Index() {
           className="bg-secondary text-secondary-foreground"
           aria-label="Especialidades do Recanto"
         >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 py-5 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-x-4 gap-y-4 px-5 py-5 text-[0.65rem] font-bold uppercase tracking-[0.1em] sm:flex sm:flex-wrap sm:justify-center sm:gap-x-10 sm:text-xs sm:tracking-[0.16em] sm:text-sm">
             <span className="inline-flex items-center gap-2">
               <UtensilsCrossed className="h-4 w-4 text-primary" />
               Comida caseira
@@ -349,8 +356,8 @@ function Index() {
           </div>
         </section>
 
-        <section id="restaurante" className="scroll-mt-24 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+        <section id="restaurante" className="scroll-mt-22 py-14 sm:scroll-mt-24 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div className="relative">
               <img
                 src={salaoAsset.url}
@@ -367,10 +374,10 @@ function Index() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondary/70">
                 O restaurante
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground sm:text-5xl">
                 A parada gostosa que a estrada pede.
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed sm:mt-5 sm:text-lg text-muted-foreground">
                 No Recanto do Bananal, cada refeição é um convite para desacelerar. Um ambiente
                 acolhedor, sabores familiares e aquele cuidado que faz a gente querer voltar.
               </p>
@@ -401,23 +408,23 @@ function Index() {
           </div>
         </section>
 
-        <section id="cardapio" className="scroll-mt-24 bg-muted/60 py-20 sm:py-28">
+        <section id="cardapio" className="scroll-mt-22 bg-muted/60 py-14 sm:scroll-mt-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-secondary/70">
                 <Sparkles className="h-4 w-4" />
                 Sabores do Recanto
               </div>
-              <h2 className="mt-3 font-display text-4xl font-bold text-foreground sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold text-foreground sm:text-5xl">
                 O que tem de bom
               </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
                 Escolha uma categoria e monte a sua próxima parada.
               </p>
             </div>
 
             <div
-              className="mt-8 flex flex-wrap justify-center gap-2"
+              className="mt-6 grid grid-cols-4 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:justify-center"
               role="group"
               aria-label="Filtrar cardápio"
             >
@@ -427,7 +434,7 @@ function Index() {
                   type="button"
                   aria-pressed={activeCategory === category}
                   onClick={() => selectCategory(category)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                  className={`min-h-11 rounded-full px-2 py-2.5 text-xs sm:px-5 sm:text-sm font-bold transition ${
                     activeCategory === category
                       ? "bg-secondary text-secondary-foreground shadow-md"
                       : "border border-border bg-card text-secondary hover:bg-accent"
@@ -438,24 +445,28 @@ function Index() {
               ))}
             </div>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-2" aria-live="polite">
+            <div className="mt-6 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-2" aria-live="polite">
               {visibleItems.map((item) => (
                 <article
                   key={item.name}
-                  className="group rounded-2xl border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl"
+                  className="group rounded-2xl border border-border bg-card p-4 transition sm:p-6 duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl"
                 >
                   {item.tag ? (
                     <span className="mb-3 inline-flex rounded-full bg-primary/20 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-secondary">
                       {item.tag}
                     </span>
                   ) : null}
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-2xl font-bold text-foreground">{item.name}</h3>
-                    <p className="shrink-0 font-display text-xl font-bold text-secondary">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                    <h3 className="min-w-0 font-display text-xl font-bold text-foreground sm:text-2xl">
+                      {item.name}
+                    </h3>
+                    <p className="shrink-0 whitespace-nowrap font-display text-lg sm:text-xl font-bold text-secondary">
                       {item.price}
                     </p>
                   </div>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {item.description}
+                  </p>
                 </article>
               ))}
             </div>
@@ -472,7 +483,7 @@ function Index() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:bg-primary/90"
               >
-                <MessageCircle className="h-5 w-5" />
+                <WhatsAppIcon className="h-5 w-5" />
                 Fazer meu pedido
               </a>
             </div>
@@ -481,17 +492,17 @@ function Index() {
 
         <section
           id="lanchonete"
-          className="scroll-mt-24 bg-secondary py-20 text-secondary-foreground sm:py-28"
+          className="scroll-mt-22 bg-secondary py-14 sm:scroll-mt-24 text-secondary-foreground sm:py-28"
         >
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 A lanchonete
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight sm:text-5xl">
                 Comida caseira que dá vontade de parar.
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-secondary-foreground/75">
+              <p className="mt-4 text-base leading-relaxed sm:mt-5 sm:text-lg text-secondary-foreground/75">
                 Para uma fome rápida ou uma pausa sem pressa, a lanchonete do Recanto tem comida
                 caseira para deixar a viagem ainda mais gostosa.
               </p>
@@ -522,7 +533,7 @@ function Index() {
                 loading="lazy"
                 className="aspect-[4/3] w-full rounded-[2rem] border border-secondary-foreground/10 object-cover shadow-2xl"
               />
-              <div className="absolute -bottom-5 left-5 rounded-2xl bg-background px-5 py-4 text-foreground shadow-xl">
+              <div className="absolute -bottom-5 left-3 right-3 rounded-2xl bg-background px-4 py-3 sm:left-5 sm:right-auto sm:px-5 sm:py-4 text-foreground shadow-xl">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
                   Peça e leve
                 </p>
@@ -534,8 +545,8 @@ function Index() {
           </div>
         </section>
 
-        <section id="hospedagem" className="scroll-mt-24 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+        <section id="hospedagem" className="scroll-mt-22 py-14 sm:scroll-mt-24 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div className="relative order-2 lg:order-1">
               <img
                 src={quartoAsset.url}
@@ -551,10 +562,10 @@ function Index() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondary/70">
                 O hotel
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground sm:text-5xl">
                 Depois da estrada, um descanso tranquilo.
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-base leading-relaxed sm:mt-5 sm:text-lg text-muted-foreground">
                 O Recanto também recebe quem precisa pernoitar. Fale com a equipe para consultar
                 acomodações, disponibilidade e diárias.
               </p>
@@ -585,22 +596,22 @@ function Index() {
           </div>
         </section>
 
-        <section id="visite" className="scroll-mt-24 bg-muted/60 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <section id="visite" className="scroll-mt-22 bg-muted/60 py-14 sm:scroll-mt-24 sm:py-28">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
               <iframe
                 title="Mapa do Recanto do Bananal em Antônio Dias"
                 src="https://www.google.com/maps?q=-19.6431624,-42.9208226&z=15&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[420px] w-full border-0"
+                className="h-[280px] w-full border-0 sm:h-[420px]"
               />
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondary/70">
                 Visite o Recanto
               </p>
-              <h2 className="mt-3 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-foreground sm:text-5xl">
                 Seu próximo recanto fica aqui.
               </h2>
               <div className="mt-7 space-y-5">
@@ -639,7 +650,7 @@ function Index() {
                   </div>
                 </div>
               </div>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <a
                   href={MAPS_URL}
                   target="_blank"
@@ -655,7 +666,7 @@ function Index() {
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-secondary/20 bg-card px-6 py-3.5 font-bold text-secondary transition hover:bg-accent"
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <WhatsAppIcon className="h-5 w-5" />
                   Falar com a equipe
                 </a>
               </div>
@@ -665,17 +676,17 @@ function Index() {
       </main>
 
       <footer className="bg-secondary text-secondary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:py-12 sm:px-8 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
             <div className="flex items-center gap-3">
               <img
                 src={logoAsset.url}
                 alt="Logo Recanto do Bananal"
-                className="h-16 w-16 rounded-xl object-cover"
+                className="h-13 w-13 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16"
               />
               <div>
                 <p className="font-display text-xl font-bold">Recanto do Bananal</p>
-                <p className="text-xs uppercase tracking-[0.16em] text-secondary-foreground/65">
+                <p className="text-[0.6rem] uppercase tracking-[0.1em] text-secondary-foreground/65 sm:text-xs sm:tracking-[0.16em]">
                   Restaurante • Lanchonete • Hotel
                 </p>
               </div>
@@ -712,14 +723,14 @@ function Index() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                 BR-381, 283 - Antônio Dias, MG
               </p>
-              <p className="flex items-center gap-2">
+              <p className="flex shrink-0 items-center gap-2">
                 <Coffee className="h-4 w-4" />
                 Até 23h
               </p>
             </div>
           </div>
         </div>
-        <div className="border-t border-secondary-foreground/10 px-5 py-5 text-center text-xs text-secondary-foreground/55">
+        <div className="border-t border-secondary-foreground/10 px-5 pb-24 pt-5 text-center text-xs sm:py-5 text-secondary-foreground/55">
           © Recanto do Bananal. Todos os direitos reservados.
         </div>
       </footer>
@@ -729,9 +740,9 @@ function Index() {
         target="_blank"
         rel="noreferrer"
         aria-label="Conversar com o Recanto do Bananal no WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 font-bold text-primary-foreground shadow-2xl transition hover:-translate-y-1 hover:bg-primary/90"
+        className="fixed bottom-[calc(1rem_+_env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-whatsapp font-bold text-whatsapp-foreground shadow-2xl ring-2 ring-card transition hover:-translate-y-1 hover:bg-whatsapp/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:bottom-5 sm:right-5 sm:h-auto sm:w-auto sm:px-5 sm:py-3"
       >
-        <MessageCircle className="h-6 w-6" />
+        <WhatsAppIcon className="h-7 w-7 shrink-0 sm:h-6 sm:w-6" />
         <span className="hidden sm:inline">WhatsApp</span>
       </a>
     </div>
